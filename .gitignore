@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+!.env.example
+*.log
+.coverage
+*.err
+.claude/
+.mcp.json
+PLAN.pdf
+STITCH_PROMPT.md
+src.zip
