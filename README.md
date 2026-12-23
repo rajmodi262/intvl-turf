@@ -22,12 +22,12 @@ No phone or run needed: press **Ghost Run** and a simulated runner plays the gam
 | Rule | Value |
 |---|---|
 | Claim a free hexagon | 12 XP |
-| Steal one from a rival | 30 XP bonus |
-| Close a loop | 250 XP bonus, and the area inside becomes yours |
+| Steal one from a rival | 30 XP |
+| Close a loop | 250 XP bonus, and every hexagon whose middle is inside becomes yours |
 | Loop is valid when | the ends are within 50 m and the area is at least 2,500 m² |
-| Heat multiplier | up to 8×, if you keep claiming within 4.5 seconds |
+| Heat | levels 1 to 8 if you keep claiming within 4.5 seconds. Level 8 gives 2.75× XP |
 | Decay | held cells lose 0.6 energy (of 100) every 6 seconds |
-| Power-ups | **Surge** 2× XP for 20 s, **Blast** claims 7 cells, **Bulwark** stops decay for 30 s |
+| Power-ups | **Surge** 2× XP for 20 s, **Blast** claims 7 cells at a time for 8 s, **Bulwark** stops decay for 30 s |
 
 **Factions:** Ember Vanguard (you), Volt Syndicate, Hex Coven and Acid Bloom.
 
@@ -80,5 +80,10 @@ npm run dev      # http://localhost:3000
 | `src/components/MapView.jsx` | The 3D map |
 
 ## Known limits
+
+- Hexagons (H3 size 10) have sides of about 76 m. At running speed one takes about 38 seconds, so heat builds up only in Ghost Run, and a small loop wins the bonus but no hexagon.
+- **Reset map** clears the towers but keeps your hexagon and area numbers.
+- City routes come from the public OSRM server, which returns car routes.
+- Map pictures are for the demo only. A real product needs a licensed map.
 
 This is a browser prototype. The leaderboard names and rival players are made up, there is no server or login, and progress is lost on refresh.
