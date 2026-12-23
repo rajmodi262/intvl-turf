@@ -81,6 +81,14 @@ npm run dev      # http://localhost:3000
 
 ## Known limits
 
+- **The coloured hexagons are not drawn in this version**, because the map library cannot find its worker file. Fix, below the imports of `src/components/MapView.jsx`:
+
+  ```js
+  import mapWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+  maplibregl.setWorkerUrl(mapWorker);
+  ```
+
+  To keep them after a change of map type, call `map.setStyle(spec, { diff: false })`. The pictures above were made with the first fix.
 - Hexagons (H3 size 10) have sides of about 76 m. At running speed one takes about 38 seconds, so heat builds up only in Ghost Run, and a small loop wins the bonus but no hexagon.
 - **Reset map** clears the towers but keeps your hexagon and area numbers.
 - City routes come from the public OSRM server, which returns car routes.
